@@ -12,11 +12,11 @@ jobs:
     steps:
       - name: Output Issues Details
         env:
-          ISSUE_TITLE: ${{github.event.issue.title}}
-          ISSUE_NUMBER: ${{github.event.issue.number}}
-          ISSUE_USER: ${{github.event.issue.user}}
-          ISSUE_ACTION: ${{github.event.action}}
-          ISSUE_URL: ${{github.event.issue.html_url}}
+          ISSUE_TITLE: "${{github.event.issue.title}}"
+          ISSUE_NUMBER: "${{github.event.issue.number}}"
+          ISSUE_USER: "${{github.event.issue.user.login}}"
+          ISSUE_ACTION: "${{github.event.action}}"
+          ISSUE_URL: "${{github.event.issue.html_url}}"
         run: |
           echo "Issue Action: $ISSUE_ACTION"
           echo "Issue Number: $ISSUE_NUMBER"
