@@ -1,0 +1,26 @@
+name: Issues Event
+on: 
+  issues:
+    types:
+      - opened
+      - closed
+      - edited
+      - reopened
+jobs:
+  output-issues:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Output Issues Details
+        env:
+          ISSUE_TITLE: ${{github.event.issue.title}}
+          ISSUE_NUMBER: ${{github.event.issue.number}}
+          ISSUE_USER: ${{github.event.issue.user}}
+          ISSUE_ACTION: ${{github.event.action}}
+          ISSUE_URL: ${{github.event.issue.html_url}}
+        run: |
+          echo "Issue Action: $ISSUE_ACTION"
+          echo "Issue Number: $ISSUE_NUMBER"
+          echo "Issue Title: $ISSUE_TITLE"
+          echo "Created By: $ISSUE_USER"
+          echo "Issue URL: $ISSUE_URL"
+          echo "App was successfully triggered!"
